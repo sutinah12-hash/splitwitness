@@ -47,7 +47,7 @@ def _instant(raw: str, column: str, side: str, number: int) -> datetime:
     try:
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
             return datetime.combine(date.fromisoformat(raw), time.min, timezone.utc)
-        stamp = datetime.fromisoformat(raw.removesuffix("Z") + ("+00:00" if raw.endswith("Z") else ""))
+        stamp = datetime.fromisoformat(raw[:-1] + "+00:00" if raw.endswith("Z") else raw)
         if stamp.tzinfo is None:
             raise ValueError
         return stamp.astimezone(timezone.utc)

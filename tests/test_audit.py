@@ -64,3 +64,13 @@ class AuditTests(unittest.TestCase):
                 audit_rows([{"t": stamp}], [], Policy(time="t"))
         with self.assertRaisesRegex(ValueError, "Evaluation record 1"):
             audit_rows([], [{}], Policy(group="g"))
+
+    def test_attributed_report_and_single_record_grammar(self):
+        r = audit_rows([{"g": "A"}], [{"g": "A"}], Policy(group="g"))
+        r["source"] = {"name": "Sample & study", "url": "https://example.org/data"}
+        html = render_html(r)
+        self.assertIn("1 of 1 evaluation row needs review", html)
+        self.assertIn("Sample &amp; study", html)
+        r["source"]["url"] = "about:blank"
+        with self.assertRaises(ValueError):
+            render_html(r)

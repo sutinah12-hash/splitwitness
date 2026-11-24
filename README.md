@@ -45,6 +45,23 @@ Reports include column names, record numbers, similarity counts and relative tim
 
 The first 25 witnesses per check are retained by default. `--limit 0` keeps only counts. The limit never changes which records are checked. HTML reports open offline and JSON reports use the versioned `splitwitness/v1` schema.
 
+## A published split: BANKING77
+
+On the original intent-classification split, **6 of 3,080** evaluation questions matched a training string after edge trimming. At a word-set Jaccard threshold of **0.8**, **490 of 3,080** had a qualifying training witness, including those six. Evaluation record 6 matched training record 29 on 6 of 7 distinct words. Similar wording is expected in short questions about the same intent. These numbers measure overlap under an explicit definition; they do not measure its effect on model accuracy.
+
+The 10,003 training records produced 9,931 distinct token sets. The search verified 147,811 of 30,587,480 possible pairs. A full exhaustive comparison checks the winning train row, numerator and denominator for every evaluation record. The public report contains only row references and statistics. [Inspect the report](https://sutinah12-hash.github.io/splitwitness/banking77.html) · [Original data at the audited revision](https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data) · [Casanueva et al., Efficient Intent Detection with Dual Sentence Encoders](https://aclanthology.org/2020.nlp4convai-1.5/)
+
+To reproduce this case from a checkout:
+
+```sh
+curl -fL -o banking-train.csv https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv
+curl -fL -o banking-test.csv https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv
+python -m splitwitness audit banking-train.csv banking-test.csv --text text --threshold 0.8 --limit 12 --out banking77.html
+python -m benchmarks.banking77 banking-train.csv banking-test.csv --out docs/banking77.html
+```
+
+The last command verifies the two input SHA-256 digests, runs the exhaustive reference and reproduces the attributed public report.
+
 ## Python API
 
 ```python

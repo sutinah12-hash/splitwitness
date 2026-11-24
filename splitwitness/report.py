@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from html import escape
 from importlib.resources import files
+from urllib.parse import urlsplit
 
 
 LABEL = {"key": "Exact key", "text": "Text overlap", "group": "Shared group", "time": "Time boundary"}
@@ -74,11 +75,20 @@ def render_html(report: dict, *, demo: bool = False) -> str:
     displayed = len(rows)
     total = sum(c["flagged_rows"] for c in report["checks"])
     if flagged:
-        title = f'{flagged:,} of {test:,} evaluation rows need review'
+        noun = "row" if test == 1 else "rows"
+        verb = "needs" if flagged == 1 else "need"
+        title = f'{flagged:,} of {test:,} evaluation {noun} {verb} review'
     elif report["coverage_complete"]:
         title = "No configured check flagged a row"
     else:
         title = "No findings in comparable records"
+    eyebrow = "Example split report" if demo else "Evaluation split report"
+    if "source" in report:
+        source = report["source"]
+        address = urlsplit(source["url"])
+        if address.scheme != "https" or not address.netloc:
+            raise ValueError("Report source must be an absolute HTTPS URL.")
+        eyebrow = f'<a href="{esc(source["url"])}">{esc(source["name"])}</a> · evaluation split'
     coverage_note = "" if report["coverage_complete"] else (
         '<p class="notice">Coverage is incomplete. Some records or splits had no usable value for a selected check.</p>')
     search = report["search"]
@@ -102,7 +112,7 @@ def render_html(report: dict, *, demo: bool = False) -> str:
 <link rel="icon" href="data:,"><title>SplitWitness · Evaluation split report</title><style>{css}</style></head>
 <body><header><div class="wrap top"><strong><i class="logo" aria-hidden="true"></i> SplitWitness</strong>
 <a href="https://github.com/sutinah12-hash/splitwitness">GitHub ↗</a></div></header>
-<main class="wrap"><section class="overview"><p class="eyebrow">{'Example split report' if demo else 'Evaluation split report'}</p>
+<main class="wrap"><section class="overview"><p class="eyebrow">{eyebrow}</p>
 <h1>{title}</h1><p class="intro">Each finding points back to a training record. Review the pair against your evaluation design.</p>
 <p class="counts">{train:,} training records <span> / </span> {test:,} evaluation records</p>{coverage_note}</section>
 <section aria-label="Flagged evaluation rows per check"><div class="rules">{''.join(cards)}</div>
