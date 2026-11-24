@@ -1,0 +1,9 @@
+ticket_id,account,opened_at,summary
+E01,opal,2026-02-03,printer shows blue light after replacing toner cartridge
+E02,iris,2026-02-04,login screen sometimes loops after resetting account recovery password
+E03,kite,2026-02-05,search results disappear when using a bluetooth keyboard
+E04,reed,2026-01-21,download resumes at the wrong byte offset
+E05,elm,2026-01-22,collaborator names appear twice in shared albums
+E06,birch,2026-02-09,payment confirmation emails arrive without an invoice
+E07,sage,2026-02-10,audio fades halfway through the welcome tutorial
+E08,maple,2026-02-11,subtitles drift when playback speed changes

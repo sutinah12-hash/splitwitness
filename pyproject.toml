@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splitwitness"
+version = "0.1.0"
+description = "Find the training rows behind suspicious evaluation examples."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "SplitWitness contributors"}]
+keywords = ["data-leakage", "machine-learning", "evaluation", "jaccard", "datasets"]
+dependencies = []
+
+[project.scripts]
+splitwitness = "splitwitness.cli:main"
+
+[project.urls]
+Repository = "https://github.com/sutinah12-hash/splitwitness"
+Demo = "https://sutinah12-hash.github.io/splitwitness/"
+
+[tool.setuptools]
+packages = ["splitwitness"]
+
+[tool.setuptools.package-data]
+splitwitness = ["assets/*.css", "assets/*.js", "sample/*.csv"]

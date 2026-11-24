@@ -1,0 +1,7 @@
+ticket_id,account,opened_at,summary
+T01,acorn,2026-01-04,printer shows blue light after replacing toner cartridge
+T02,fern,2026-01-09,login screen loops after resetting account recovery password
+T03,kite,2026-01-12,offline maps stop loading near the harbor entrance
+T04,elm,2026-01-18,calendar reminder fails for recurring monthly events
+T05,dune,2026-01-20,camera preview flashes green when switching front lens
+T06,loam,2026-01-24,archive export loses labels on pinned conversations
