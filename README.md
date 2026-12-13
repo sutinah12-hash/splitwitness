@@ -1,6 +1,20 @@
 # SplitWitness
 
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-informational)
+![Zero dependencies](https://img.shields.io/badge/dependencies-none-success)
+
 Find the training rows behind suspicious evaluation examples. Pass in two CSV files and get record pairs you can investigate before trusting a benchmark score. Runs locally on Python 3.10+ with zero runtime dependencies.
+
+## Quick start
+
+```sh
+curl -fL -o splitwitness.pyz https://github.com/sutinah12-hash/splitwitness/releases/download/v0.1.0/splitwitness.pyz   # install
+python splitwitness.pyz demo --out report.html                                                                          # run
+# → report.html: 5 of 8 evaluation rows flagged, with the training record behind each finding
+```
+
+Open `report.html` in a browser. Nothing is installed, uploaded or sampled.
 
 **[Explore the example report](https://sutinah12-hash.github.io/splitwitness/)** · [Download the single-file CLI](https://github.com/sutinah12-hash/splitwitness/releases/download/v0.1.0/splitwitness.pyz) · [How the exact search works](docs/method.md)
 
@@ -95,3 +109,7 @@ python dist/splitwitness.pyz demo --out docs/index.html
 For broader data-validation suites, see [Deepchecks' train/test samples check](https://docs.deepchecks.com/stable/tabular/auto_checks/train_test_validation/plot_train_test_samples_mix.html). For creating a split using your experiment's groups or time constraints, see [scikit-learn's cross-validation guide](https://scikit-learn.org/stable/modules/cross_validation.html).
 
 Released under the [MIT License](LICENSE).
+
+---
+
+If SplitWitness caught a leak you would have shipped, a ⭐ helps the next reviewer find it. Bug reports and pull requests are welcome in [Issues](https://github.com/sutinah12-hash/splitwitness/issues).
